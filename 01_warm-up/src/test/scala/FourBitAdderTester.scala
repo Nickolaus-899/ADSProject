@@ -46,6 +46,12 @@ class FourBitAdderTester extends AnyFlatSpec with ChiselScalatestTester {
                 dut.io.b.poke(b.U)        // input b is set to value b
                 dut.clock.step(1)         // move one clock cycle ahead       
                 dut.io.s.expect(result_s.U) // see if output c matches expected result
+                dut.io.overflow.expect(0.U)
+              } else {
+                dut.io.a.poke(a.U)
+                dut.io.b.poke(b.U)
+                dut.clock.step(1)
+                dut.io.overflow.expect(1.U)
               }
             }
          }  

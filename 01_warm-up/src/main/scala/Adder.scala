@@ -93,6 +93,7 @@ class FourBitAdder extends Module{
     val a  = Input(UInt(4.W))
     val b  = Input(UInt(4.W))
     val s  = Output(UInt(4.W))
+    val overflow = Output(UInt(1.W))
   })
 
   /* 
@@ -120,6 +121,8 @@ class FourBitAdder extends Module{
   full_adder3.io.a := io.a(3)
   full_adder3.io.b := io.b(3)
   full_adder3.io.cin := full_adder2.io.cout
+  
+  io.overflow := full_adder3.io.cout
 
   io.s := Cat(
     full_adder3.io.s,
