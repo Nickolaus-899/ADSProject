@@ -9,6 +9,7 @@ class SIntDividerTest extends AnyFlatSpec with ChiselScalatestTester {
     test(new SignCalc).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       dut.io.a.poke(-8.S)
       dut.io.b.poke(-2.S)
+      dut.clock.step()
       dut.io.q_sign.expect(false.B)
     }
   }
@@ -17,6 +18,7 @@ class SIntDividerTest extends AnyFlatSpec with ChiselScalatestTester {
     test(new SignCalc).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       dut.io.a.poke(-8.S)
       dut.io.b.poke(2.S)
+      dut.clock.step()
       dut.io.r_sign.expect(true.B)
     }
   }
@@ -24,6 +26,7 @@ class SIntDividerTest extends AnyFlatSpec with ChiselScalatestTester {
   "ToUnsigned" should "convert a negative value" in {
     test(new ToUnsigned).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       dut.io.valueIn.poke(-5.S)
+      dut.clock.step()
       dut.io.valueOut.expect(5.U)
     }
   }
@@ -32,6 +35,7 @@ class SIntDividerTest extends AnyFlatSpec with ChiselScalatestTester {
     test(new ToSigned).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       dut.io.valueIn.poke(10.U)
       dut.io.sign.poke(true.B)
+      dut.clock.step()
       dut.io.valueOut.expect(-10.S)
     }
   }

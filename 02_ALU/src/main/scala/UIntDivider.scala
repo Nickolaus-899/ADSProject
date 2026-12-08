@@ -60,7 +60,7 @@ class Controller extends Module {
       remainderRegister.io.write := true.B
       divisorRegister.io.load := true.B
       iteration := iteration + 1.U
-    }.elsewhen(iteration === 17.U) {
+    }.elsewhen(iteration === 18.U) { // Bug 4.
       remainderRegister.io.write := true.B
       divisorRegister.io.load := true.B
       io.valid := true.B
@@ -87,7 +87,7 @@ class DivisorRegister extends Module {
   })
   val reg = RegInit(0.U(32.W))
   when(io.load) {
-    reg := Cat(0.U(16.W), io.dataLoad)
+    reg := Cat(io.dataLoad, 0.U(16.W)) // Bug 3.
   }.otherwise {
     reg := Cat(0.U, reg(31, 1))
   }
@@ -100,7 +100,7 @@ class QuotientRegister extends Module {
     val dataOut = Output(UInt(16.W))
   })
   val reg = RegInit(0.U(16.W))
-  reg := Cat(reg(13, 0), io.dataIn)
+  reg := Cat(reg(14, 0), io.dataIn) // Bug 2.
   io.dataOut := reg
 }
 
@@ -113,9 +113,9 @@ class RemainderRegister extends Module {
   })
   val reg = RegInit(0.U(32.W))
   when(io.write) {
-    reg := io.dataIn
+    reg := io.dataWrite // Bug 1.
   }.otherwise {
-    reg := io.dataWrite
+    reg := io.dataIn  // Bug 1.
   }
   io.dataOut := reg
 }
